@@ -29,3 +29,7 @@ The Maven Surefire JVM (the process doing the attach) is started with
 `--enable-native-access=ALL-UNNAMED` because FeatureCreep API now performs native calls through Java 25's Foreign Function & Memory API. That setting is unrelated to enabling the target JVM's attach mechanism.
 
 The integration test is inherently platform-sensitive. It currently exercises the active FeatureCreep provider for Linux, macOS/BSD, Solaris, AIX, or Windows. A platform/JVM configured with `-XX:+DisableAttachMechanism`, OS sandboxing that blocks signaling/process access, or a security product that blocks remote-thread injection can correctly cause the integration test to fail.
+
+## Publishing a release
+
+Run `mvn clean verify` with JDK 25. Commit the version in `pom.xml`, then push a matching numeric tag such as `v12.4`. GitHub Actions runs verification and publishes the binary, sources, Javadoc, and POM as GitHub Release assets. No Central publishing credentials or signing keys are required. The currently pinned loader and crashdetector versions still resolve from Maven Central.
